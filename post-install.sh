@@ -1,5 +1,5 @@
 #!/bin/bash
-
+# Test de Zed
 # --- Couleurs et Style ---
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
@@ -12,7 +12,7 @@ echo -e "   ARCH LINUX POST-INSTALLATION SCRIPT (x86_64)      "
 echo -e "=====================================================${NC}\n"
 
 # --- Vérification Root ---
-if [ "$EUID" -ne 0 ]; then 
+if [ "$EUID" -ne 0 ]; then
   echo -e "${YELLOW}Veuillez lancer ce script avec sudo : sudo ./post-install.sh${NC}"
   exit 1
 fi
@@ -96,7 +96,7 @@ echo -e "\n${YELLOW}Utilisez-vous GNOME ? (o/n)${NC}"
 read -r gnome_answer
 if [[ "$gnome_answer" =~ ^[Oo]$ ]]; then
     echo -e "${GREEN}>>> Configuration de GNOME pour l'utilisateur $REAL_USER...${NC}"
-    
+
     # Installation des outils GNOME
     pacman -S --noconfirm gnome-tweaks gnome-shell-extensions
     sudo -u $REAL_USER yay -S --noconfirm extension-manager gnome-shell-extension-dash-to-dock gnome-shell-extension-blur-my-shell gnome-shell-extension-appindicator
@@ -108,7 +108,7 @@ if [[ "$gnome_answer" =~ ^[Oo]$ ]]; then
     sudo -u $REAL_USER dbus-launch gsettings set org.gnome.desktop.wm.preferences button-layout 'appmenu:minimize,maximize,close'
     sudo -u $REAL_USER dbus-launch gsettings set org.gnome.desktop.interface font-name 'JetBrainsMono Nerd Font 10'
     sudo -u $REAL_USER dbus-launch gsettings set org.gnome.desktop.peripherals.touchpad tap-to-click true
-    
+
     echo -e "${GREEN}GNOME a été optimisé (Boutons min/max, Dark Mode, Polices).${NC}"
 fi
 
